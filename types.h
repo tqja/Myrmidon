@@ -2,14 +2,16 @@
 
 #include <cassert>
 #include <cctype>
+#include <chrono>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <ostream>
 
 using Bitboard = std::uint64_t;
 using Key = std::uint64_t;
 
-constexpr int MAX_PLY{512};
+constexpr int INF{std::numeric_limits<int>::max()};
 
 constexpr char piece_chars[2][7] = {
     {'P', 'N', 'B', 'R', 'Q', 'K', '.'}, // white
@@ -18,9 +20,7 @@ constexpr char piece_chars[2][7] = {
 
 enum Colour : std::uint8_t { WHITE, BLACK, COLOUR_NB };
 
-constexpr Colour operator~(const Colour cr) {
-  return static_cast<Colour>(~cr);
-}
+constexpr Colour operator~(const Colour cr) { return static_cast<Colour>(~cr); }
 
 // clang-format off
 enum PieceType : std::uint8_t {
@@ -256,4 +256,19 @@ inline void printBitboard(const Bitboard bb) {
   std::cout << "   a b c d e f g h\n\n";
 }
 
-#endif // CHESS_ENGINE_TYPES_H
+class Timer {
+public:
+  void reset() {
+    start = Clock::now();
+  }
+
+  double elapsed() const {
+    return std::chrono::duration_cast<Second>(Clock::now() - start).count();
+  }
+
+private:
+  using Clock = std::chrono::steady_clock;
+  using Second = std::chrono::duration<double, std::ratio<1>>;
+
+  std::chrono::time_point<Clock> start{Clock::now()};
+};
