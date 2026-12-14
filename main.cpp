@@ -19,7 +19,7 @@ int main() {
   pos.print();
 
   StateInfo new_st{};
-  const Move m{rootSearch(pos, 4)};
+  const Move m{rootSearch(pos, 4, 5)};
   pos.makeMove(m, new_st);
   pos.print();
   // std::cout << perft(pos, 4) << '\n';

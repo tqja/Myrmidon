@@ -4,19 +4,22 @@
 #include "MoveGen.h"
 #include "Position.h"
 
-int search(Position &pos, const int depth, int alpha, int beta) {
+int search(Position &pos, const int ply, const int depth, int alpha, int beta) {
   if (depth == 0) {
     // should search captures at depth 0
     return evaluate(pos);
   }
 
   int best{-INF};
+  const bool in_check{ pos.kingLeftInCheck() };
+  int legal_moves{};
   for (const Move move : generateMoves(pos)) {
     StateInfo st{};
     pos.makeMove(move, st);
 
     if (!pos.kingLeftInCheck()) {
-      const int score{-search(pos, depth - 1, -beta, -alpha)};
+      legal_moves++;
+      const int score{-search(pos, ply + 1, depth - 1, -beta, -alpha)};
       if (score > best) {
         best = score;
         if (score > alpha) {
@@ -25,20 +28,25 @@ int search(Position &pos, const int depth, int alpha, int beta) {
       }
       if (score >= beta) {
         pos.unmakeMove(move);
-        break;
+        return beta;
       }
     }
 
     pos.unmakeMove(move);
   }
+
+  if (legal_moves == 0) {
+    // checkmate or stalemate, favour mates in fewer plies
+    return in_check ? -INF + ply : 0;
+  }
+
   return best;
 }
 
-Move rootSearch(Position &pos, const int depth) {
-  Timer timer{};
+Move rootSearch(Position &pos, const int depth, const int time_limit) {
+  const Timer timer{};
   Move best_move{};
-  for (size_t iter_depth = 1; iter_depth <= depth; iter_depth++) {
-    timer.reset();
+  for (int iter_depth = 1; iter_depth <= depth; iter_depth++) {
     Move iter_best_move{};
     int best_score{-INF};
     int alpha{-INF};
@@ -47,9 +55,8 @@ Move rootSearch(Position &pos, const int depth) {
       StateInfo st{};
       pos.makeMove(move, st);
 
-
       if (!pos.kingLeftInCheck()) {
-        const int score{-search(pos, iter_depth - 1, -alpha, INF)};
+        const int score{-search(pos, 1, iter_depth - 1, -INF, -alpha)};
         if (score > best_score) {
           best_score = score;
           if (score > alpha) {
@@ -60,12 +67,13 @@ Move rootSearch(Position &pos, const int depth) {
       }
 
       pos.unmakeMove(move);
-
-      if (timer.elapsed() >= 5) {
-        return best_move;
-      }
     }
     best_move = iter_best_move;
+
+    if (timer.elapsed() >= time_limit) {
+      break;
+    }
   }
+
   return best_move;
 }
