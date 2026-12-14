@@ -1,5 +1,5 @@
-#ifndef CHESS_ENGINE_ZOBRIST_H
-#define CHESS_ENGINE_ZOBRIST_H
+#pragma once
+
 #include "types.h"
 
 class Position;
@@ -15,4 +15,3 @@ extern Key en_passant[FILE_NB];
 extern Key side;
 }; // namespace Zobrist
 
-#endif // CHESS_ENGINE_ZOBRIST_H

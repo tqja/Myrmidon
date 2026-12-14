@@ -1,10 +1,9 @@
-#ifndef CHESS_ENGINE_MOVE_H
-#define CHESS_ENGINE_MOVE_H
+#pragma once
 
 #include "types.h"
 #include <cstdint>
-#include <vector>
 #include <sstream>
+#include <vector>
 
 enum MoveFlags : std::uint8_t {
   QUIET = 0,
@@ -64,7 +63,7 @@ private:
   std::uint16_t data{};
 };
 
-inline void printMoveList(const std::vector<Move>& moves) {
+inline void printMoveList(const std::vector<Move> &moves) {
   std::ostringstream ss;
   ss << "Move list:\n";
   for (Move move : moves) {
@@ -72,5 +71,3 @@ inline void printMoveList(const std::vector<Move>& moves) {
   }
   std::cout << ss.str();
 }
-
-#endif // CHESS_ENGINE_MOVE_H

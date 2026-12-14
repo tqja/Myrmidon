@@ -1,5 +1,5 @@
-#ifndef MYRMIDON_ATTACKS_H
-#define MYRMIDON_ATTACKS_H
+#pragma once
+
 #include "types.h"
 #include <array>
 #include <immintrin.h>
@@ -28,5 +28,3 @@ inline Bitboard queen_attacks(const Square sq, const Bitboard occ) {
 }
 
 } // namespace Attacks
-
-#endif // MYRMIDON_ATTACKS_H

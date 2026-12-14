@@ -1,5 +1,5 @@
-#ifndef CHESS_ENGINE_TYPES_H
-#define CHESS_ENGINE_TYPES_H
+#pragma once
+
 #include <cassert>
 #include <cctype>
 #include <cstdint>

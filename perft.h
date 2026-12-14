@@ -1,3 +1,5 @@
+#pragma once
+
 #include "MoveGen.h"
 #include "Position.h"
 #include "types.h"

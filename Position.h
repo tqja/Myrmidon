@@ -1,5 +1,5 @@
-#ifndef MYRMIDON_POSITION_H
-#define MYRMIDON_POSITION_H
+#pragma once
+
 #include "Move.h"
 #include "types.h"
 
@@ -13,7 +13,7 @@ struct StateInfo {
   Key hash;
 
   Piece captured;
-  StateInfo* previous;
+  StateInfo *previous;
 };
 
 struct History {
@@ -58,7 +58,6 @@ public:
 
 private:
   StateInfo *st{};
-  std::array<History, MAX_PLY> history{};
   std::array<Bitboard, PIECE_TYPE_NB> by_type{};
   std::array<Piece, SQ_NB> board{};
   Colour side_to_move;
@@ -90,4 +89,3 @@ inline Bitboard Position::getPieces(const int piece_type,
                                     const Colour colour) const {
   return by_type[piece_type] & by_colour[colour];
 }
-#endif // MYRMIDON_POSITION_H
