@@ -1,8 +1,8 @@
 #include "Search.h"
 #include "Evaluate.h"
+#include "types.h"
 #include "MoveGen.h"
 #include "Position.h"
-#include "types.h"
 
 int search(Position &pos, const int depth, int alpha, int beta) {
   if (depth == 0) {

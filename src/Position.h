@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Move.h"
 #include "types.h"
+#include "Move.h"
 
 #include <array>
 #include <string>

@@ -1,9 +1,9 @@
 #include "Position.h"
 
 #include "Attacks.h"
-#include "Move.h"
 #include "Zobrist.h"
 #include "types.h"
+#include "Move.h"
 
 #include <cstring>
 #include <iostream>
