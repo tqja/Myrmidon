@@ -11,3 +11,6 @@ add_subdirectory(src)
 
 add_executable(Myrmidon main.cpp)
 target_link_libraries(Myrmidon PRIVATE myrmidon_engine)
+
+enable_testing()
+add_subdirectory(tests)
