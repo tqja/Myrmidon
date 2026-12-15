@@ -136,9 +136,15 @@ bool Position::kingLeftInCheck() const {
   return isSquareAttacked(king_sq, side_to_move);
 }
 
+bool Position::inCheck() const {
+  Bitboard king{by_type[KING] & by_colour[side_to_move]};
+  const Square king_sq{popLsb(king)};
+  return isSquareAttacked(king_sq, opposite(side_to_move));
+}
+
 bool Position::isMoveLegal(const Move move) {
-  StateInfo st{};
-  makeMove(move, st);
+  StateInfo state{};
+  makeMove(move, state);
   const bool legal{!kingLeftInCheck()};
   unmakeMove(move);
   return legal;

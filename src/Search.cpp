@@ -11,7 +11,7 @@ int search(Position &pos, const int ply, const int depth, int alpha, int beta) {
   }
 
   int best{-INF};
-  const bool in_check{ pos.kingLeftInCheck() };
+  const bool in_check{ pos.inCheck() };
   int legal_moves{};
   for (const Move move : generateMoves(pos)) {
     StateInfo st{};

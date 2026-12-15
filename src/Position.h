@@ -50,6 +50,7 @@ public:
 
   bool isSquareAttacked(Square sq, Colour attacker) const;
   bool kingLeftInCheck() const;
+  bool inCheck() const;
 
   inline Piece pieceOn(const Square square) const {
     assert(0 <= square && square < SQ_NB && "Square out of bounds");
@@ -60,14 +61,14 @@ private:
   StateInfo *st{};
   std::array<Bitboard, PIECE_TYPE_NB> by_type{};
   std::array<Piece, SQ_NB> board{};
-  Colour side_to_move;
+  Colour side_to_move{};
   int game_ply{};
 
   void addPiece(Piece piece, Square sq);
   void removePiece(Square sq);
   void movePiece(Square from, Square to);
 
-  void setHalfmoveClock(Move move, const Piece piece);
+  void setHalfmoveClock(Move move, Piece piece);
   void removeEnemyCastleRightsOnCapture(Square to, Colour enemy);
   std::pair<Square, Square> getRookCastlingSquares(Move move);
   void updateCastlingRights(Piece piece, Square rook_sq);
